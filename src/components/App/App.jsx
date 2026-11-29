@@ -708,13 +708,13 @@ function App() {
           handleDeleteExpense={handleDeleteExpense}
           onCurrentBalanceChange={handleCurrentBalanceChange}
           onToggleExpensePaid={handleToggleExpensePaid}
-          currentBalanceAfterPaid={currentBalanceAfterPaid}
+          currentBalanceAfterPaid={headerBalance}
           totalUtilityBills={totalUtilityBills}
           totalSubscriptions={totalSubscriptions}
           totalExpenses={totalExpenses}
           salaryBalance={salaryBalance}
           totalAdditionalBills={totalAdditionalBills}
-          finalBalance={headerBalance}
+          finalBalance={finalBalance}
           formatMoney={formatMoney}
           onOpenBudgetModal={() => handleBudgetClick(budget)}
           onOpenBillModal={() => setActiveModal("bills")}

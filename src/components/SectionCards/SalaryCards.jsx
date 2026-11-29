@@ -5,7 +5,7 @@ function SalaryCard({
   salary,
   budget,
   currentBalance,
-  // currentBalanceAfterPaid,
+  currentBalanceAfterPaid,
   onDateChange,
   onSalaryChange,
   onCurrentBalanceChange,
@@ -114,7 +114,7 @@ function SalaryCard({
                   type="text"
                   className="card__input card__balance-input"
                   placeholder="Current Bank Balance"
-                  value={formatMoney(finalBalance)}
+                  value={formatMoney(currentBalanceAfterPaid)}
                   readOnly
                 />
               </label>
