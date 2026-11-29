@@ -4,6 +4,7 @@ import "./App.css";
 
 const navLinks = [
   { path: "/", label: "Home" },
+  { path: "/budget", label: "Current Budget" },
   { path: "/upComingBudgets", label: "Upcoming Budgets" },
   { path: "/groceries", label: "Grocery Section" },
   { path: "/trainpass", label: "Train Pass Section" },

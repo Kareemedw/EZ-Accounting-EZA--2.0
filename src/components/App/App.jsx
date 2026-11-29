@@ -673,18 +673,18 @@ function App() {
 
     const previousBudget = getPreviousBudget(budget);
 
-    const previousProjectedActualBalance = previousBudget
-      ? Number(previousBudget.currentBalanceAfterPaid || 0)
-      : 0;
+    // const previousProjectedActualBalance = previousBudget
+    //   ? Number(previousBudget.currentBalanceAfterPaid || 0)
+    //   : 0;
 
-    const projectedBankBalance =
-      previousProjectedActualBalance + Number(budget.salary || 0);
+    // const projectedBankBalance =
+    //   previousProjectedActualBalance + Number(budget.salary || 0);
 
-    const currentBalanceAfterPaid =
-      Number(budget.currentBalance || 0) -
-      paidUtilityTotal -
-      paidRecurringTotal -
-      paidAdditionalTotal;
+    // const currentBalanceAfterPaid =
+    //   Number(budget.currentBalance || 0) -
+    //   paidUtilityTotal -
+    //   paidRecurringTotal -
+    //   paidAdditionalTotal;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
