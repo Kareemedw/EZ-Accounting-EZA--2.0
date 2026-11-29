@@ -25,6 +25,7 @@ import ExtraBillModal from "../cardModal/extraBillModalCard";
 import DeleteModal from "../deleteModal/deleteModal";
 import UpComing from "../UpComing/UpComing";
 import Navbar from "./Navbar";
+import Dashboard from "../Dashboard/Dashboard";
 
 function App() {
   /* Modals */
@@ -713,7 +714,7 @@ function App() {
           totalExpenses={totalExpenses}
           salaryBalance={salaryBalance}
           totalAdditionalBills={totalAdditionalBills}
-          finalBalance={finalBalance}
+          finalBalance={headerBalance}
           formatMoney={formatMoney}
           onOpenBudgetModal={() => handleBudgetClick(budget)}
           onOpenBillModal={() => setActiveModal("bills")}
@@ -802,8 +803,9 @@ function App() {
         <h2 className="page__title">{pageTitle}</h2>
 
         <Routes>
+          <Route path="/" element={<Dashboard />} />
           <Route
-            path="/"
+            path="/budget"
             element={
               <>
                 {mainBudgets ? (
