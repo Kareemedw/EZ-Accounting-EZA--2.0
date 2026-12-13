@@ -93,7 +93,7 @@ function CarPaymentSection({
                 type="text"
                 className="card__input card__input_utility_bill"
                 value={formatMoney(item.price)}
-                readOnly
+                onChange={(e) => setPrice(e.target.value)}
               />
 
               <button

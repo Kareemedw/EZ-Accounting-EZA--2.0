@@ -26,6 +26,7 @@ import DeleteModal from "../deleteModal/deleteModal";
 import UpComing from "../UpComing/UpComing";
 import Navbar from "./Navbar";
 import Dashboard from "../Dashboard/Dashboard";
+import CalculatorModal from "../CalculatorModal/CalculatorModal";
 
 function App() {
   /* Modals */
@@ -60,8 +61,16 @@ function App() {
     setActiveModal("New Budget");
   };
 
-  const handleBillClick = () => setActiveModal("bill");
+  const handleBillClick = (bill) => {
+    setActiveModal("bill");
+    setSelectedBudget(bill);
+  };
+
   const handleExtraSpendingClick = () => setActiveModal("extra-bill");
+
+  const handleCalculatorClick = () => {
+    setActiveModal("calculator");
+  };
 
   /* Budgets*/
   const [budgets, setBudgets] = useState([]);
@@ -588,7 +597,9 @@ function App() {
   const headerBalance =
     calculateBudgetTotals(activeBudget).currentBalanceAfterPaid;
 
-  const renderBudgetCard = (budget, index) => {
+  const balanceAfterExpense = calculateBudgetTotals(activeBudget).finalBalance;
+
+  const renderBudgetCard = (budget, bill) => {
     const totalUtilityBills = budget.utilityBills.reduce(
       (total, bill) => total + Number(bill.price || 0),
       0,
@@ -646,10 +657,10 @@ function App() {
       return total + amount;
     }, 0);
 
-    const paidAdditionalTotal = budget.additionalBills.reduce(
-      (total, bill) => total + (bill.paid ? Number(bill.price || 0) : 0),
-      0,
-    );
+    // const paidAdditionalTotal = budget.additionalBills.reduce(
+    //   (total, bill) => total + (bill.paid ? Number(bill.price || 0) : 0),
+    //   0,
+    // );
 
     const getPreviousBudget = (currentBudget) => {
       if (!currentBudget?.startDate) return null;
@@ -694,6 +705,7 @@ function App() {
         <MainCards
           key={budget._id}
           budget={budget}
+          bill={bill}
           budgets={budgets}
           handleSaveBudget={handleSaveBudget}
           onToggleBudgetOpen={handleToggleBudgetOpen}
@@ -717,7 +729,7 @@ function App() {
           finalBalance={finalBalance}
           formatMoney={formatMoney}
           onOpenBudgetModal={() => handleBudgetClick(budget)}
-          onOpenBillModal={() => setActiveModal("bills")}
+          onOpenBillModal={() => handleBillClick(bill)}
           onOpenExtraBillModal={() => setActiveModal("Extra Spending")}
           onDeleteModal={() => setActiveModal("delete")}
           onOpenDeleteModal={() => handleOpenDeleteModal(budget)}
@@ -796,7 +808,12 @@ function App() {
   return (
     <div className="page">
       <div className="page__content">
-        <Header formatMoney={formatMoney} finalBalance={headerBalance} />
+        <Header
+          formatMoney={formatMoney}
+          finalBalance={headerBalance}
+          balanceAfterExpense={balanceAfterExpense}
+          onCalculatorClick={handleCalculatorClick}
+        />
 
         <Navbar />
 
@@ -895,6 +912,10 @@ function App() {
         isOpen={activeModal === "delete"}
         onClose={closeModal}
         onConfirm={handleConfirmDeleteBudget}
+      />
+      <CalculatorModal
+        isOpen={activeModal === "calculator"}
+        onClose={closeModal}
       />
     </div>
   );

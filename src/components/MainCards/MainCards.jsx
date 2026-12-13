@@ -15,6 +15,7 @@ import {
 function MainCards({
   expenses,
   budget,
+  bill,
   budgets,
   onToggleBudgetOpen,
   onOpenBudgetModal,
@@ -44,6 +45,7 @@ function MainCards({
   handleToggleExtraSpendingOpen,
   finalBalance,
   formatMoney,
+  onOpenBillModal,
 }) {
   const isOpen = budget.isOpen || false;
 
@@ -115,6 +117,7 @@ function MainCards({
               <SalaryCard
                 budgetId={budget._id}
                 budget={budget}
+                bill={bill}
                 onDateChange={onDateChange}
                 salary={budget.salary}
                 onSalaryChange={onSalaryChange}
@@ -123,6 +126,7 @@ function MainCards({
                 currentBalance={budget.currentBalance}
                 currentBalanceAfterPaid={currentBalanceAfterPaid}
                 onCurrentBalanceChange={onCurrentBalanceChange}
+                onOpenBillModal={onOpenBillModal}
               />
               <ExpenseCard
                 budget={budget}

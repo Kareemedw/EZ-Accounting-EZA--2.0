@@ -4,6 +4,7 @@ import penIcon from "../../assets/penIcon.svg";
 function SalaryCard({
   salary,
   budget,
+  bill,
   currentBalance,
   currentBalanceAfterPaid,
   onDateChange,
@@ -12,6 +13,7 @@ function SalaryCard({
   budgetId,
   finalBalance,
   formatMoney,
+  onOpenBillModal,
 }) {
   return (
     <div className="salary__card">
@@ -63,6 +65,10 @@ function SalaryCard({
                 id="edit-budget-type"
                 aria-label="Open"
                 data-no-toggle="true"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenBillModal();
+                }}
               >
                 <h3 className="budget__type">Salary</h3>
                 <img src={penIcon} alt="Pen icon" />

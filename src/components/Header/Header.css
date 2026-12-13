@@ -15,8 +15,19 @@
   z-index: 1000;
 }
 
+.header__calculator-button {
+  background-color: transparent;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
 .header__title {
   margin-left: 20px;
+}
+
+.balance__input {
+  display: flex;
 }
 
 .header__user-container {
@@ -53,5 +64,9 @@
 
   .card__input-header {
     font-size: 12px;
+  }
+
+  .balance__input {
+    flex-direction: column;
   }
 }

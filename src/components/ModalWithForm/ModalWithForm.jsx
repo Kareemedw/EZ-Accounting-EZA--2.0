@@ -8,9 +8,10 @@ function ModalWithForm({
   onClose,
   isOpen,
   onSubmit,
-  listName,
-  budgetId,
-  onAddBudgetName,
+  showSubmitButton = true,
+  // listName,
+  // budgetId,
+  // onAddBudgetName,
 }) {
   return (
     <div
@@ -23,13 +24,15 @@ function ModalWithForm({
         </button>
         <form onSubmit={onSubmit} className="modal__form">
           {children}
-          <button
-            type="submit"
-            className="modal__submit_btn"
-            aria-label="Submit"
-          >
-            {buttonText}
-          </button>
+          {showSubmitButton && (
+            <button
+              type="submit"
+              className="modal__submit_btn"
+              aria-label="Submit"
+            >
+              {buttonText}
+            </button>
+          )}
         </form>
       </div>
     </div>
