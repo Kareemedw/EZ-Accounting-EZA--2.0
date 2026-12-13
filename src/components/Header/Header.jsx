@@ -6,6 +6,7 @@ function Header({
   formatMoney,
   balanceAfterExpense,
   onCalculatorClick,
+  isCalculatorOpen,
 }) {
   return (
     <header className="header">
@@ -13,7 +14,9 @@ function Header({
         <h1 className="header__title">EZA - Mobile Wallet</h1>
         <button
           type="button"
-          className="header__calculator-button"
+          className={`header__calculator-button ${
+            isCalculatorOpen ? "header__calculator-button_active" : ""
+          }`}
           onClick={onCalculatorClick}
           aria-label="Open calculator"
         >

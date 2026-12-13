@@ -69,7 +69,9 @@ function App() {
   const handleExtraSpendingClick = () => setActiveModal("extra-bill");
 
   const handleCalculatorClick = () => {
-    setActiveModal("calculator");
+    setActiveModal((previous) =>
+      previous === "calculator" ? "" : "calculator",
+    );
   };
 
   /* Budgets*/
@@ -813,6 +815,7 @@ function App() {
           finalBalance={headerBalance}
           balanceAfterExpense={balanceAfterExpense}
           onCalculatorClick={handleCalculatorClick}
+          isCalculatorOpen={activeModal === "calculator"}
         />
 
         <Navbar />
