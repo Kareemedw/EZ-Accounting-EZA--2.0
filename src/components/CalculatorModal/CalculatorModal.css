@@ -62,3 +62,19 @@
 .calculator__button_zero {
   grid-column: span 2;
 }
+
+@media screen and (max-height: 500px) {
+  .calculator__display {
+    min-height: 50px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .calculator__buttons {
+    gap: 6px;
+  }
+
+  .calculator__button {
+    height: 44px;
+  }
+}
